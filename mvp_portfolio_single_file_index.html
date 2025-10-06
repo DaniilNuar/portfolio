@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nuar — Портфолио (MVP)</title>
+  <meta name="description" content="Дизайн, интерфейсы, локальная ИИ‑разработка. Портфолио Nuar (Даниил)." />
+  <!-- Open Graph -->
+  <meta property="og:title" content="Портфолио Nuar — Дизайн и ИИ" />
+  <meta property="og:description" content="Мини‑портфолио с кейсами и резюме." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://example.com" />
+  <meta property="og:image" content="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='630'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%23151A23'/%3E%3Cstop offset='1' stop-color='%23232A34'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect fill='url(%23g)' width='100%25' height='100%25'/%3E%3Ctext x='50%25' y='52%25' fill='%23CDE1FF' font-family='Arial,Helvetica,sans-serif' font-size='64' text-anchor='middle'%3EПортфолио Nuar%3C/text%3E%3C/svg%3E" />
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%235178F2'/%3E%3Cstop offset='1' stop-color='%239C6CFF'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect rx='14' ry='14' width='64' height='64' fill='url(%23g)'/%3E%3Cpath d='M20 40 L32 16 L44 40 Z' fill='white'/%3E%3C/svg%3E" />
+  <style>
+    :root{
+      --bg: #0f1216;          /* фон */
+      --bg-soft:#131821;      /* карточки */
+      --txt:#e6ecf7;          /* текст */
+      --muted:#9fb0cc;        /* вторичный */
+      --pri:#6aa7ff;          /* акцент */
+      --pri-2:#9c6cff;        /* акцент 2 */
+      --card-r:18px;          /* скругления */
+      --gap:18px;             /* отступы */
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+      --maxw:1080px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;background:var(--bg);color:var(--txt);font-family:Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif}
+    a{color:var(--pri);text-decoration:none}
+    a:hover{text-decoration:underline}
+    .wrap{max-width:var(--maxw);margin-inline:auto;padding:28px}
+    header{padding:36px 0 14px}
+    .hero{display:grid;gap:22px;grid-template-columns:1.2fr .8fr;align-items:center}
+    .hero .left h1{font-size:42px;line-height:1.1;margin:0 0 10px}
+    .hero .subtitle{color:var(--muted);font-size:18px}
+    .badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+    .badge{border:1px solid #233048;color:#cfe0ff;background:#121826;padding:6px 10px;border-radius:999px;font-size:13px}
+    .cta{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 16px;border-radius:12px;border:1px solid #2a3750;background:#161c27;color:var(--txt);box-shadow:var(--shadow)}
+    .btn:hover{transform:translateY(-1px)}
+    .btn.primary{background:linear-gradient(135deg,var(--pri),var(--pri-2));border:0}
+    .hero .right{background:radial-gradient(80% 60% at 20% 10%,#1b2330,transparent 70%),radial-gradient(80% 60% at 80% 90%,#1a1723,transparent 70%);border:1px solid #212a3a;border-radius:var(--card-r);padding:24px;box-shadow:var(--shadow)}
+    .hero .right p{color:var(--muted);margin:0}
+    .section{margin-top:40px}
+    .section h2{font-size:28px;margin:0 0 16px}
+    .grid{display:grid;gap:var(--gap);grid-template-columns:repeat(3,1fr)}
+    .card{background:linear-gradient(180deg,#141a24,#10151d);border:1px solid #212a3a;border-radius:var(--card-r);overflow:hidden;box-shadow:var(--shadow)}
+    .thumb{aspect-ratio:16/9;background:#0e131b;display:block}
+    .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+    .card .body{padding:14px 14px 16px}
+    .title{font-weight:600}
+    .meta{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 10px}
+    .pill{font-size:12px;border:1px solid #2a3750;padding:4px 8px;border-radius:999px;color:#cfe0ff;background:#121826}
+    .muted{color:var(--muted)}
+    .about{display:grid;gap:var(--gap);grid-template-columns:1.1fr .9fr}
+    .about .box{background:linear-gradient(180deg,#141a24,#10151d);border:1px solid #212a3a;border-radius:var(--card-r);padding:18px}
+    .list{margin:0;padding-left:18px}
+    footer{margin:46px 0 10px;color:var(--muted);font-size:14px}
+    .contact{display:flex;gap:12px;flex-wrap:wrap}
+    .contact a{border:1px solid #2a3750;background:#121826;padding:10px 12px;border-radius:10px}
+    /* адаптив */
+    @media (max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr}.about{grid-template-columns:1fr}}
+    @media (max-width:560px){.grid{grid-template-columns:1fr}.hero .left h1{font-size:34px}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <nav style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+        <div style="display:flex;align-items:center;gap:10px">
+          <div style="width:28px;height:28px;border-radius:7px;background:linear-gradient(135deg,var(--pri),var(--pri-2))"></div>
+          <strong>Nuar</strong>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <a href="#work">Работы</a>
+          <a href="#about">Обо мне</a>
+          <a href="#contacts">Контакты</a>
+          <a class="btn" href="./resume.pdf" download>Скачать резюме (PDF)</a>
+        </div>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="left">
+        <h1>Дизайн ✦ Интерфейсы ✦ Локальный ИИ</h1>
+        <p class="subtitle">Я помогаю превращать идеи в понятные интерфейсы и рабочие прототипы. Сейчас собираю MVP‑портфолио для вакансий на HH.</p>
+        <div class="badges">
+          <span class="badge">UI/UX</span>
+          <span class="badge">Графдизайн</span>
+          <span class="badge">Обсидиан / Документы</span>
+          <span class="badge">Локальные LLM</span>
+        </div>
+        <div class="cta">
+          <a class="btn primary" href="#work">Смотреть работы</a>
+          <a class="btn" href="./resume.pdf" download>Скачать резюме</a>
+        </div>
+      </div>
+      <div class="right">
+        <p><strong>⚡ Быстрый старт.</strong> Это одностраничный статичный сайт. Готов для GitHub Pages, Netlify или быстрого шеринга через cloudflared.</p>
+        <p class="muted" style="margin-top:10px">Подмените картинки и тексты — и страница готова для HH.
+        <!-- TODO: Замените текст в hero под свою формулировку оффера -->
+        </p>
+      </div>
+    </section>
+
+    <section id="work" class="section">
+      <h2>Работы (заглушки)</h2>
+      <div class="grid">
+        <!-- CARD TEMPLATE (повторить под реальные кейсы) -->
+        <article class="card">
+          <a class="thumb" href="#">
+            <img alt="Кейс 1" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%23151A23'/%3E%3Cstop offset='1' stop-color='%23232A34'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect fill='url(%23g)' width='1600' height='900'/%3E%3Ctext x='50%25' y='52%25' fill='%23CDE1FF' font-family='Arial,Helvetica,sans-serif' font-size='64' text-anchor='middle'%3EКейс / 1600×900%3C/text%3E%3C/svg%3E" />
+          </a>
+          <div class="body">
+            <div class="title">Название кейса 1</div>
+            <div class="meta">
+              <span class="pill">Роль: Дизайнер</span>
+              <span class="pill">Инструменты: Corel / Figma</span>
+            </div>
+            <p class="muted">Кратко: задача → что сделал → измеримый результат.
+            <!-- TODO: 1–2 предложения про кейс -->
+            </p>
+          </div>
+        </article>
+
+        <article class="card">
+          <a class="thumb" href="#">
+            <img alt="Кейс 2" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%23151A23'/%3E%3Cstop offset='1' stop-color='%23232A34'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect fill='url(%23g)' width='1600' height='900'/%3E%3Ctext x='50%25' y='52%25' fill='%23CDE1FF' font-family='Arial,Helvetica,sans-serif' font-size='64' text-anchor='middle'%3EКейс / 1600×900%3C/text%3E%3C/svg%3E" />
+          </a>
+          <div class="body">
+            <div class="title">Название кейса 2</div>
+            <div class="meta">
+              <span class="pill">Роль: Дизайнер</span>
+              <span class="pill">Инструменты: Illustrator</span>
+            </div>
+            <p class="muted">Кратко: задача → что сделал → результат.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <a class="thumb" href="#">
+            <img alt="Кейс 3" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%23151A23'/%3E%3Cstop offset='1' stop-color='%23232A34'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect fill='url(%23g)' width='1600' height='900'/%3E%3Ctext x='50%25' y='52%25' fill='%23CDE1FF' font-family='Arial,Helvetica,sans-serif' font-size='64' text-anchor='middle'%3EКейс / 1600×900%3C/text%3E%3C/svg%3E" />
+          </a>
+          <div class="body">
+            <div class="title">Название кейса 3</div>
+            <div class="meta">
+              <span class="pill">Роль: UI/UX</span>
+              <span class="pill">Инструменты: Figma</span>
+            </div>
+            <p class="muted">Кратко: задача → что сделал → результат.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <a class="thumb" href="#">
+            <img alt="Кейс 4" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%23151A23'/%3E%3Cstop offset='1' stop-color='%23232A34'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect fill='url(%23g)' width='1600' height='900'/%3E%3Ctext x='50%25' y='52%25' fill='%23CDE1FF' font-family='Arial,Helvetica,sans-serif' font-size='64' text-anchor='middle'%3EКейс / 1600×900%3C/text%3E%3C/svg%3E" />
+          </a>
+          <div class="body">
+            <div class="title">Название кейса 4</div>
+            <div class="meta">
+              <span class="pill">Роль: Прототипирование</span>
+              <span class="pill">Инструменты: Tauri/Rust</span>
+            </div>
+            <p class="muted">Кратко: задача → что сделал → результат.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <a class="thumb" href="#">
+            <img alt="Кейс 5" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%23151A23'/%3E%3Cstop offset='1' stop-color='%23232A34'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect fill='url(%23g)' width='1600' height='900'/%3E%3Ctext x='50%25' y='52%25' fill='%23CDE1FF' font-family='Arial,Helvetica,sans-serif' font-size='64' text-anchor='middle'%3EКейс / 1600×900%3C/text%3E%3C/svg%3E" />
+          </a>
+          <div class="body">
+            <div class="title">Название кейса 5</div>
+            <div class="meta">
+              <span class="pill">Роль: Иллюстрации</span>
+              <span class="pill">Инструменты: Illustrator</span>
+            </div>
+            <p class="muted">Кратко: задача → что сделал → результат.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <a class="thumb" href="#">
+            <img alt="Кейс 6" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%23151A23'/%3E%3Cstop offset='1' stop-color='%23232A34'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect fill='url(%23g)' width='1600' height='900'/%3E%3Ctext x='50%25' y='52%25' fill='%23CDE1FF' font-family='Arial,Helvetica,sans-serif' font-size='64' text-anchor='middle'%3EКейс / 1600×900%3C/text%3E%3C/svg%3E" />
+          </a>
+          <div class="body">
+            <div class="title">Название кейса 6</div>
+            <div class="meta">
+              <span class="pill">Роль: Документация</span>
+              <span class="pill">Инструменты: Obsidian</span>
+            </div>
+            <p class="muted">Кратко: задача → что сделал → результат.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="about" class="section about">
+      <div class="box">
+        <h2>Обо мне</h2>
+        <p class="muted">Коротко: дизайнер с опытом полиграфии и интерфейсов, люблю системность и аккуратные макеты. В параллель веду pet‑проекты: локальные LLM, Tauri‑приложения.</p>
+        <ul class="list">
+          <li>Дизайн: интерфейсы, логотипы, постеры, препресс.</li>
+          <li>Инструменты: CorelDRAW, Illustrator, Figma, Obsidian.</li>
+          <li>Тех: HTML/CSS/JS, Tauri/Rust (MVP), Python (базово).</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h2>Форматы работы</h2>
+        <ul class="list">
+          <li>Проектные задачи под ключ (от брифа до финала).</li>
+          <li>Оперативные правки и препресс для печати.</li>
+          <li>Сборка MVP интерфейсов и прототипов.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="contacts" class="section">
+      <h2>Контакты</h2>
+      <p class="muted">Открыт к предложениям. Лучше писать в Telegram, можно на почту.</p>
+      <div class="contact">
+        <!-- TODO: замените ссылки на свои -->
+        <a href="https://t.me/DaniilNuar" target="_blank" rel="noreferrer">Telegram</a>
+        <a href="mailto:daniil.nuar@gmail.com">Gmail</a>
+        <a href="./resume.pdf" download>Резюме (PDF)</a>
+      </div>
+    </section>
+
+    <footer>
+      © <span id="y"></span> Nuar. Сделано как лёгкий MVP.
+    </footer>
+  </div>
+
+  <script>
+    // Год в подвале
+    document.getElementById('y').textContent = new Date().getFullYear();
+    // Плавный скролл для якорей
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click',e=>{const id=a.getAttribute('href');if(id.length>1){e.preventDefault();document.querySelector(id)?.scrollIntoView({behavior:'smooth'});}});
+    });
+  </script>
+</body>
+</html>
